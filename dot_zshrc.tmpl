@@ -194,20 +194,7 @@ fi
 # 10. MODERN CLI REPLACEMENTS
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-if command -v eza &>/dev/null; then
-    alias ls='eza --icons --group-directories-first'
-    alias ll='eza -l --icons --group-directories-first'
-    alias la='eza -la --icons --group-directories-first'
-    alias lt='eza --tree --level=2 --icons'
-    alias l='eza -lah --icons --group-directories-first'
-    alias ls-rec='eza -D -s changed -r'
-    alias ls-dirs='eza -D'
-else
-    alias ls='ls -G' ll='ls -lh' la='ls -lah' l='ls -lah'
-fi
-
-command -v bat &>/dev/null && alias cat='bat --paging=never' catt='bat'
-command -v rg &>/dev/null && alias grep='rg'
+# 
 
 if command -v fzf &>/dev/null; then
     eval "$(fzf --zsh)" 2> >(grep -v "can't change option: zle" >&2)
@@ -231,11 +218,11 @@ fi
 # 11. GIT ALIASES
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-alias g='git' ga='git add' gaa='git add --all'
-alias gc='git commit -v' gcm='git commit -m'
-alias gco='git checkout' gd='git diff'
-alias gl='git pull' gp='git push'
-alias gst='git status' glog='git log --oneline --graph --decorate'
+# alias g='git' ga='git add' gaa='git add --all'
+# alias gc='git commit -v' gcm='git commit -m'
+# alias gco='git checkout' gd='git diff'
+# alias gl='git pull' gp='git push'
+# alias gst='git status' glog='git log --oneline --graph --decorate'
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # 12. UTILITY ALIASES
@@ -254,7 +241,7 @@ ssh() {
     *)                       command ssh "$@" ;;
   esac
 }
-
+export TERM=xterm-256color
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # 13. DOTFILES MANAGEMENT (chezmoi)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -280,9 +267,9 @@ alias s3-ls-scratch='aws s3 ls s3://hole-foia-deep-archive/mipds-scratch/ --huma
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 # Docker (Colima)
-[[ -S "${HOME}/.colima/default/docker.sock" ]] && export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
+# [[ -S "${HOME}/.colima/default/docker.sock" ]] && export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
 
-# Tailscale
+# # Tailscale
 [[ -x "/Applications/Tailscale.app/Contents/MacOS/Tailscale" ]] && alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
