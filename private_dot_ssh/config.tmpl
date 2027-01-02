@@ -32,16 +32,16 @@ Host *.netbird.hole *-nb
 	UserKnownHostsFile /dev/null
 	ForwardAgent no
 
-Host pve-nb
-	HostName pve.netbird.hole
+Host pve
+	HostName pve.wolverine-wyrm.ts.net
 	User root
 
-Host macstudio-nb
-	HostName macstudio.netbird.hole
+Host mm
+	HostName ms.wolverine-wyrm.ts.net
 	User jth
 
-Host mac-mini-nb
-	HostName jth-mac-mini.netbird.hole
+Host mm
+	HostName mm.miniwolverine-wyrm.ts.net
 	User jth
 
 # =============================================================================
@@ -51,21 +51,13 @@ Host mac-mini-nb
 
 # --- Proxmox hypervisor (root-only by design) ---
 Host pve proxmox
-	HostName 192.168.68.16
+	HostName 10.0.0.100
 	User root
 	IdentityFile ~/.ssh/id_ed25519_pve
 	IdentitiesOnly yes
 	PreferredAuthentications publickey,password,keyboard-interactive
 	ForwardAgent no
 	UserKnownHostsFile ~/.ssh/known_hosts
-
-# Tailscale fallback for PVE (off-LAN only; node not yet joined as of 2026-05-20)
-Host pve-ts
-	HostName ts-pve
-	User root
-	IdentityFile ~/.ssh/id_ed25519_pve
-	IdentitiesOnly yes
-	UserKnownHostsFile ~/.ssh/known_hosts_tailnet
 
 # --- PVE admin LXC (CTID 100, jth, key-only) ---
 Host pve-admin
